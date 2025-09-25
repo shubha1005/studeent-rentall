@@ -1,0 +1,161 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Rental Agreement</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.5; padding: 20px; }
+    h2 { text-align: center; text-decoration: underline; }
+    .section { margin: 15px 0; }
+    .sig { margin-top: 30px; }
+    .sig img { max-height: 80px; }
+  </style>
+</head>
+<body>
+  <h2>RENTAL AGREEMENT</h2>
+
+  <div class="section">
+    This Agreement is made on <%= moment().format("LL") %> between
+    <b><%= data.landlord.name %></b> ("Landlord") residing at
+    <%= data.landlord.email %>, and
+    <b><%= data.tenant.name %></b> ("Tenant") residing at
+    <%= data.tenant.email %>.
+  </div>
+
+  <div class="section">
+    The Landlord agrees to let out the premises at
+    <b><%= data.property.address %></b> (hereafter "Premises") to the Tenant.
+  </div>
+
+  <div class="section">
+    <b>Rent:</b> ₹<%= data.property.rent %> per month.<br/>
+    <b>Security Deposit:</b> ₹<%= data.deposit || 0 %>.<br/>
+    <b>Term:</b> From <%= data.startDate %> to <%= data.endDate || "____" %>.
+  </div>
+
+  <div class="section">
+    <b>Tenant Covenants:</b><br/>
+    1. To pay rent on or before due date.<br/>
+    2. To maintain the premises in good condition.<br/>
+    3. Not to sublet without landlord's consent.<br/>
+    4. To comply with all local laws and housing rules.<br/>
+  </div>
+
+  <div class="section">
+    <b>Landlord Covenants:</b><br/>
+    1. To allow peaceful possession of the premises.<br/>
+    2. To maintain structure and essential repairs.<br/>
+  </div>
+
+  <% if (data.clauses) { %>
+  <div class="section">
+    <b>Special Clauses:</b><br/>
+    <%= data.clauses %>
+  </div>
+  <% } %>
+
+  <div class="sig">
+    <div><b>Tenant Signature:</b></div>
+    <% if (data.signatureDataUrl) { %>
+      <img src="<%= data.signatureDataUrl %>" />
+    <% } else { %>
+      ______________________
+    <% } %>
+    <div>(<%= data.tenant.name %>)</div>
+  </div>
+
+  <div class="sig">
+    <div><b>Landlord Signature:</b></div>
+    ______________________
+    <div>(<%= data.landlord.name %>)</div>
+  </div>
+
+  
+
+  <div style="margin-top:30px; font-size: 12px;">
+    This agreement is governed by Indian law. Stamp duty, if applicable, shall be borne as per the prevailing State rules.
+  </div>
+</body>
+</html>
+
+
+
+
+
+
+<!-- <!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Rental Contract</title>
+  <style>
+    body { font-family: Arial, sans-serif; color: #111; line-height: 1.4; }
+    .header { text-align:center; margin-bottom: 16px; }
+    .section { margin-bottom: 14px; }
+    .field { margin: 6px 0; }
+    .sig { height: 90px; border: 1px solid #ddd; display: inline-block; }
+    .two-col { display:flex; gap:20px; }
+    .card { padding:12px; border:1px solid #e6e6e6; border-radius:8px; }
+    .small { font-size: 12px; color: #555; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>Residential Lease Agreement</h2>
+    <div class="small">Generated on <%= moment().format('LL') %></div>
+  </div>
+
+  <div class="section card">
+    <strong>Landlord:</strong> <%= data.landlord.name %> — <%= data.landlord.email %><br/>
+    <strong>Tenant:</strong> <%= data.tenant.name %> — <%= data.tenant.email %><br/>
+    <strong>Property:</strong> <%= data.property.title %> — <%= data.property.address %>
+  </div>
+
+  <div class="section">
+    <strong>Term:</strong>
+    <div class="field">Start Date: <%= data.startDate %></div>
+    <div class="field">End Date: <%= data.endDate || '—' %></div>
+  </div>
+
+  <div class="section two-col">
+    <div style="flex:1" class="card">
+      <strong>Rent & Deposit</strong>
+      <div class="field">Monthly Rent: ₹ <%= data.property.rent %></div>
+      <div class="field">Security Deposit: ₹ <%= data.deposit || 0 %></div>
+      <div class="field">Payment Schedule: <%= data.paymentSchedule || 'Monthly' %></div>
+    </div>
+
+    <div style="flex:1" class="card">
+      <strong>Other terms</strong>
+      <div class="field"><%= data.clauses || 'Standard terms apply.' %></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h4>Signatures</h4>
+    <div class="two-col">
+      <div style="flex:1" class="card">
+        <div><strong>Tenant</strong></div>
+        <div class="sig">
+          <% if (data.signatureDataUrl) { %>
+            <img src="<%= data.signatureDataUrl %>" style="max-height:90px" />
+          <% } else { %>
+            <div class="small">No signature provided</div>
+          <% } %>
+        </div>
+        <div class="small">Name: <%= data.tenant.name %></div>
+      </div>
+
+      <div style="flex:1" class="card">
+        <div><strong>Landlord</strong></div>
+        <div class="sig"></div>
+        <div class="small">Name: <%= data.landlord.name %></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="small" style="margin-top:18px;">
+    This agreement is a template and should be reviewed by the parties. Data provided: <%= JSON.stringify(data).slice(0,150) %>...
+  </div>
+</body>
+</html> -->
